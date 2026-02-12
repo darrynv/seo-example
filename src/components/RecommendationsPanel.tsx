@@ -33,8 +33,8 @@ export default function RecommendationsPanel({ recommendations }: Recommendation
         <div className="space-y-3">
           {recommendations.map((rec, i) => (
             <div
-              key={rec.code}
-              className="flex items-start gap-3 p-3 rounded-lg bg-background animate-fade-in-up"
+              key={`${rec.priority}-${rec.category}-${rec.code}`}
+              className="flex items-start gap-3 rounded-xl border border-border/70 bg-card/72 p-3 animate-fade-in-up"
               style={{ animationDelay: `${i * 50}ms` }}
             >
               <span className="text-sm font-mono text-muted w-6 flex-shrink-0">

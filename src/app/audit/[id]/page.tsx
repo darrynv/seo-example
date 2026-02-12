@@ -88,14 +88,14 @@ export default async function AuditPage({ params }: { params: Promise<{ id: stri
   return (
     <div>
       {/* Breadcrumb */}
-      <nav className="mb-6 flex items-center gap-2 text-sm text-muted">
-        <Link href="/" className="hover:text-foreground transition-colors">Home</Link>
+      <nav className="mb-4 flex flex-wrap items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.08em] text-muted">
+        <Link href="/" className="rounded-full border border-border/75 px-3 py-1.5 transition-colors hover:text-foreground">Home</Link>
         <span>/</span>
-        <span className="text-foreground font-medium truncate max-w-xs">{domain}</span>
+        <span className="truncate rounded-full border border-border/75 px-3 py-1.5 text-foreground max-w-xs">{domain}</span>
       </nav>
 
-      <div className="mb-6">
-        <h1 className="text-2xl font-bold mb-1">
+      <div className="panel-shell mb-6 p-5 sm:p-6">
+        <h1 className="mb-1 text-2xl font-semibold sm:text-3xl">
           {pageTitle}
         </h1>
         <p className="text-sm text-muted">
@@ -120,6 +120,7 @@ export default async function AuditPage({ params }: { params: Promise<{ id: stri
           headingData={headingData}
           contentData={contentData}
           technicalData={technicalData}
+          llmInsights={audit.llm_insights}
         />
       )}
     </div>

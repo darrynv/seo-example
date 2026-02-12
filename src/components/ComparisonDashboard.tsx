@@ -5,7 +5,8 @@ import Card from './ui/Card';
 import ScoreCard from './ScoreCard';
 import ComparisonBar from './ui/ComparisonBar';
 import WinLossCard from './ui/WinLossCard';
-import type { Audit, ScoringResult } from '@/types';
+import LlmInsightsPanel from './LlmInsightsPanel';
+import type { Audit, ScoringResult, LlmInsights } from '@/types';
 import type { ComparisonOutput } from '@/lib/scoring/comparator';
 
 interface ComparisonDashboardProps {
@@ -14,6 +15,7 @@ interface ComparisonDashboardProps {
   yourScores: ScoringResult;
   competitorScores: ScoringResult;
   comparison: ComparisonOutput;
+  llmInsights: LlmInsights | null;
 }
 
 type Tab = 'overview' | 'wins-losses' | 'details';
@@ -42,6 +44,7 @@ export default function ComparisonDashboard({
   yourScores,
   competitorScores,
   comparison,
+  llmInsights,
 }: ComparisonDashboardProps) {
   const [activeTab, setActiveTab] = useState<Tab>('overview');
 
@@ -51,14 +54,14 @@ export default function ComparisonDashboard({
       <Card padding="lg" className="mb-6">
         <div className="flex flex-col md:flex-row items-center justify-around gap-8">
           <div className="text-center">
-            <p className="text-sm font-medium text-muted mb-2 truncate max-w-[200px]">
+            <p className="mb-2 max-w-[200px] truncate text-xs font-semibold uppercase tracking-[0.08em] text-muted">
               {yourAudit.page_title || new URL(yourAudit.url).hostname}
             </p>
             <ScoreCard label="Your Score" score={yourScores.overall} size="lg" />
           </div>
 
           <div className="text-center">
-            <p className={`text-3xl font-bold ${getDiffColor(comparison.overallDiff)}`}>
+            <p className={`text-3xl font-semibold ${getDiffColor(comparison.overallDiff)}`}>
               {comparison.overallDiff > 0 ? '+' : ''}{comparison.overallDiff}
             </p>
             <p className={`text-sm ${getDiffColor(comparison.overallDiff)}`}>
@@ -72,7 +75,7 @@ export default function ComparisonDashboard({
           </div>
 
           <div className="text-center">
-            <p className="text-sm font-medium text-muted mb-2 truncate max-w-[200px]">
+            <p className="mb-2 max-w-[200px] truncate text-xs font-semibold uppercase tracking-[0.08em] text-muted">
               {competitorAudit.page_title || new URL(competitorAudit.url).hostname}
             </p>
             <ScoreCard label="Their Score" score={competitorScores.overall} size="lg" />
@@ -80,16 +83,20 @@ export default function ComparisonDashboard({
         </div>
       </Card>
 
+      <div className="mb-6">
+        <LlmInsightsPanel insights={llmInsights} title="AI Competitive Insights" />
+      </div>
+
       {/* Tab navigation */}
-      <div className="flex gap-1 mb-6 overflow-x-auto border-b border-border">
+      <div className="nav-chip mb-6 flex gap-1.5 overflow-x-auto rounded-full p-1.5">
         {tabs.map(tab => (
           <button
             key={tab.key}
             onClick={() => setActiveTab(tab.key)}
-            className={`px-4 py-2 text-sm font-medium whitespace-nowrap transition-colors border-b-2 -mb-px ${
+            className={`whitespace-nowrap rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-[0.08em] transition-all ${
               activeTab === tab.key
-                ? 'border-accent text-accent'
-                : 'border-transparent text-muted hover:text-foreground'
+                ? 'bg-accent text-white shadow-[var(--shadow-pill)]'
+                : 'text-muted hover:text-foreground'
             }`}
           >
             {tab.label}

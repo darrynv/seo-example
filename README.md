@@ -1,8 +1,8 @@
-# Charlie
+# IndexPilot
 
 An SEO analysis platform that provides detailed, actionable insights for any web page.
 
-Charlie crawls a given URL, parses its HTML, and runs six specialized analyzers to produce category scores and an overall SEO health score. Each analysis generates prioritized recommendations sorted by severity, helping developers and content creators identify and fix SEO issues quickly. All audit results are persisted to a local SQLite database, providing a browsable history of past analyses.
+IndexPilot crawls a given URL, parses its HTML, and runs six specialized analyzers to produce category scores and an overall SEO health score. Each analysis generates prioritized recommendations sorted by severity, helping developers and content creators identify and fix SEO issues quickly. All audit results are persisted to a local SQLite database, providing a browsable history of past analyses.
 
 ## Features
 
@@ -12,6 +12,7 @@ Charlie crawls a given URL, parses its HTML, and runs six specialized analyzers 
 - **Actionable recommendations** -- every detected issue becomes a prioritized recommendation sorted by severity
 - **Audit history with pagination** -- browse and revisit past audits from the home page
 - **SSRF prevention and rate limiting** -- server-side security including DNS resolution checks, private IP blocking, and per-IP rate limits
+- **Optional AI insights** -- Gemini-powered prioritized action plans for audits and page comparisons
 - **Real-time analysis feedback** -- loading states and immediate redirect to the results dashboard upon completion
 
 ## Tech Stack
@@ -38,6 +39,20 @@ Charlie crawls a given URL, parses its HTML, and runs six specialized analyzers 
 ```bash
 npm install
 ```
+
+### Environment Variables
+
+Create a `.env.local` file (or copy from `.env.example`) and set values as needed:
+
+| Variable | Required | Default | Description |
+|----------|----------|---------|-------------|
+| `LLM_INSIGHTS_ENABLED` | No | `false` | Enables Gemini-generated insights when set to `true` |
+| `GEMINI_API_KEY` | If insights enabled | - | Gemini API key |
+| `GEMINI_MODEL` | No | `gemini-2.5-flash-lite` | Gemini model identifier |
+| `LLM_INSIGHTS_TIMEOUT_MS` | No | `8000` | Timeout for LLM requests |
+| `LLM_INSIGHTS_MAX_ISSUES` | No | `25` | Maximum issues/recommendations sent to the model |
+| `LLM_INSIGHTS_MAX_ACTIONS` | No | `5` | Maximum action items requested from the model |
+| `TRUST_PROXY` | No | `false` | Trust `x-forwarded-for` / `x-real-ip` headers for client IP |
 
 ### Development
 
@@ -367,7 +382,7 @@ All submitted URLs go through a multi-step validation process before any HTTP re
 - **Timeout** -- page fetches are aborted after 10 seconds
 - **Response size limit** -- responses larger than 5 MB are rejected
 - **Content-Type validation** -- only `text/html` and `application/xhtml+xml` responses are processed
-- **Custom User-Agent** -- requests identify themselves as `CharlieBot/1.0 (SEO Analyzer)`
+- **Custom User-Agent** -- requests identify themselves as `IndexPilotBot/1.0 (SEO Intelligence)`
 
 ## Testing
 
@@ -416,7 +431,7 @@ __tests__/
 
 ## Known Limitations
 
-- **Single-page analysis only** -- Charlie analyzes one URL at a time; it does not perform full-site crawls or follow links to discover pages
+- **Single-page analysis only** -- IndexPilot analyzes one URL at a time; it does not perform full-site crawls or follow links to discover pages
 - **No JavaScript rendering** -- pages are fetched as static HTML using a simple HTTP client; content rendered by client-side JavaScript will not be analyzed
 - **No authentication or authorization** -- all endpoints are publicly accessible with no user accounts or API keys
 - **In-memory rate limiting** -- rate limit counters are stored in process memory and reset when the server restarts

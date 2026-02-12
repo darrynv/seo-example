@@ -8,7 +8,8 @@ import HeadingTreePanel from './HeadingTreePanel';
 import ContentStatsPanel from './ContentStatsPanel';
 import TechnicalChecksPanel from './TechnicalChecksPanel';
 import RecommendationsPanel from './RecommendationsPanel';
-import type { Audit, Issue, Recommendation } from '@/types';
+import LlmInsightsPanel from './LlmInsightsPanel';
+import type { Audit, Issue, Recommendation, LlmInsights } from '@/types';
 
 interface AuditDashboardProps {
   audit: Audit;
@@ -18,6 +19,7 @@ interface AuditDashboardProps {
   headingData: Record<string, unknown>;
   contentData: Record<string, unknown>;
   technicalData: Record<string, unknown>;
+  llmInsights: LlmInsights | null;
 }
 
 type Tab = 'overview' | 'meta' | 'headings' | 'content' | 'technical' | 'recommendations';
@@ -39,6 +41,7 @@ export default function AuditDashboard({
   headingData,
   contentData,
   technicalData,
+  llmInsights,
 }: AuditDashboardProps) {
   const [activeTab, setActiveTab] = useState<Tab>('overview');
 
@@ -57,37 +60,37 @@ export default function AuditDashboard({
   const imageCount = issues.filter(i => i.category === 'image').length;
 
   return (
-    <div>
+    <div className="space-y-6">
       {/* Quick stats bar */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
-        <div className="bg-card border border-border rounded-lg px-4 py-3 text-center">
-          <p className="text-lg font-bold">{wordCount.toLocaleString()}</p>
-          <p className="text-xs text-muted">Words</p>
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <div className="panel-shell px-4 py-3 text-center">
+          <p className="text-lg font-semibold">{wordCount.toLocaleString()}</p>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-muted">Words</p>
         </div>
-        <div className="bg-card border border-border rounded-lg px-4 py-3 text-center">
-          <p className="text-lg font-bold">{responseTime ? `${responseTime}ms` : '-'}</p>
-          <p className="text-xs text-muted">Response Time</p>
+        <div className="panel-shell px-4 py-3 text-center">
+          <p className="text-lg font-semibold">{responseTime ? `${responseTime}ms` : '-'}</p>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-muted">Response Time</p>
         </div>
-        <div className="bg-card border border-border rounded-lg px-4 py-3 text-center">
-          <p className="text-lg font-bold">{linkCount}</p>
-          <p className="text-xs text-muted">Link Issues</p>
+        <div className="panel-shell px-4 py-3 text-center">
+          <p className="text-lg font-semibold">{linkCount}</p>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-muted">Link Issues</p>
         </div>
-        <div className="bg-card border border-border rounded-lg px-4 py-3 text-center">
-          <p className="text-lg font-bold">{imageCount}</p>
-          <p className="text-xs text-muted">Image Issues</p>
+        <div className="panel-shell px-4 py-3 text-center">
+          <p className="text-lg font-semibold">{imageCount}</p>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-muted">Image Issues</p>
         </div>
       </div>
 
       {/* Tab navigation */}
-      <div className="flex gap-1 mb-6 overflow-x-auto border-b border-border">
+      <div className="nav-chip flex gap-1.5 overflow-x-auto rounded-full p-1.5">
         {tabs.map(tab => (
           <button
             key={tab.key}
             onClick={() => setActiveTab(tab.key)}
-            className={`px-4 py-2 text-sm font-medium whitespace-nowrap transition-colors border-b-2 -mb-px ${
+            className={`whitespace-nowrap rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-[0.08em] transition-all ${
               activeTab === tab.key
-                ? 'border-accent text-accent'
-                : 'border-transparent text-muted hover:text-foreground'
+                ? 'bg-accent text-white shadow-[var(--shadow-pill)]'
+                : 'text-muted hover:text-foreground'
             }`}
           >
             {tab.label}
@@ -100,6 +103,7 @@ export default function AuditDashboard({
         {activeTab === 'overview' && (
           <>
             <ScoreOverview overall={audit.overall_score ?? 0} categories={categories} />
+            <LlmInsightsPanel insights={llmInsights} title="AI SEO Insights" />
             <IssuesList issues={issues} />
           </>
         )}

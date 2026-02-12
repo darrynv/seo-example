@@ -76,16 +76,16 @@ export default async function ComparisonPage({ params }: { params: Promise<{ id:
   return (
     <div>
       {/* Breadcrumb */}
-      <nav className="mb-6 flex items-center gap-2 text-sm text-muted">
-        <Link href="/" className="hover:text-foreground transition-colors">Home</Link>
+      <nav className="mb-4 flex flex-wrap items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.08em] text-muted">
+        <Link href="/" className="rounded-full border border-border/75 px-3 py-1.5 transition-colors hover:text-foreground">Home</Link>
         <span>/</span>
-        <Link href="/compare" className="hover:text-foreground transition-colors">Compare</Link>
+        <Link href="/compare" className="rounded-full border border-border/75 px-3 py-1.5 transition-colors hover:text-foreground">Compare</Link>
         <span>/</span>
-        <span className="text-foreground font-medium truncate max-w-xs">{yourHost} vs {theirHost}</span>
+        <span className="truncate rounded-full border border-border/75 px-3 py-1.5 text-foreground max-w-xs">{yourHost} vs {theirHost}</span>
       </nav>
 
-      <div className="mb-6">
-        <h1 className="text-2xl font-bold mb-1">Page Comparison</h1>
+      <div className="panel-shell mb-6 p-5 sm:p-6">
+        <h1 className="mb-1 text-2xl font-semibold sm:text-3xl">Page Comparison</h1>
         <p className="text-sm text-muted">
           <span>{yourAudit.url}</span>
           <span className="mx-2">vs</span>
@@ -100,6 +100,7 @@ export default async function ComparisonPage({ params }: { params: Promise<{ id:
         yourScores={yourScores}
         competitorScores={competitorScores}
         comparison={comparison}
+        llmInsights={comparisonDetail.llm_insights}
       />
     </div>
   );

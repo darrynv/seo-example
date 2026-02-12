@@ -42,7 +42,7 @@ export default function RecentAudits() {
   if (loading) {
     return (
       <Card padding="lg">
-        <h3 className="text-lg font-semibold mb-4">Recent Audits</h3>
+        <h3 className="mb-4 text-lg font-semibold">Recent Audits</h3>
         <div className="space-y-2">
           <SkeletonRow />
           <SkeletonRow />
@@ -55,7 +55,7 @@ export default function RecentAudits() {
   if (audits.length === 0) {
     return (
       <Card padding="lg">
-        <h3 className="text-lg font-semibold mb-4">Recent Audits</h3>
+        <h3 className="mb-4 text-lg font-semibold">Recent Audits</h3>
         <div className="text-center py-8">
           <svg className="mx-auto h-10 w-10 text-muted mb-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.5">
             <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
@@ -68,7 +68,12 @@ export default function RecentAudits() {
 
   return (
     <Card padding="lg">
-      <h3 className="text-lg font-semibold mb-4">Recent Audits</h3>
+      <div className="mb-4 flex items-center justify-between gap-3">
+        <h3 className="text-lg font-semibold">Recent Audits</h3>
+        <span className="rounded-full border border-border/80 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-muted">
+          Last 10
+        </span>
+      </div>
       <div className="space-y-2">
         {audits.map(audit => {
           const badge = getScoreBadge(audit.overall_score);
@@ -76,7 +81,7 @@ export default function RecentAudits() {
             <Link
               key={audit.id}
               href={`/audit/${audit.id}`}
-              className="flex items-center justify-between p-3 rounded-lg hover:bg-background hover:shadow-md hover:-translate-y-0.5 transition-all duration-200"
+              className="flex items-center justify-between rounded-xl border border-transparent p-3 transition-all duration-200 hover:border-border/80 hover:bg-background/50 hover:-translate-y-0.5"
             >
               <div className="min-w-0 flex-1">
                 <p className="text-sm font-medium truncate">

@@ -61,10 +61,10 @@ export default function UrlInputForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="w-full max-w-2xl mx-auto">
-      <div className="flex items-center gap-0 rounded-xl border border-border bg-card shadow-sm focus-within:ring-2 focus-within:ring-accent/30 focus-within:border-accent transition-all duration-200">
-        <div className="flex items-center pl-4 text-muted">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <form onSubmit={handleSubmit} className="w-full max-w-2xl">
+      <div className="nav-chip flex items-center gap-0 rounded-2xl border border-border/85 p-1.5 focus-within:border-accent/40 focus-within:ring-2 focus-within:ring-accent/20 transition-all duration-200">
+        <div className="flex items-center pl-3 text-muted">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <circle cx="12" cy="12" r="10" />
             <path d="M2 12h20" />
             <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
@@ -77,10 +77,10 @@ export default function UrlInputForm() {
           onChange={(e) => { setUrl(e.target.value); setError(null); }}
           disabled={loading}
           aria-label="URL to analyze"
-          className="flex-1 px-3 py-3 bg-transparent text-foreground placeholder:text-muted focus:outline-none text-sm"
+          className="flex-1 bg-transparent px-3 py-3 text-sm text-foreground placeholder:text-muted focus:outline-none"
         />
-        <div className="pr-1.5">
-          <Button type="submit" loading={loading} size="md" className="rounded-xl">
+        <div className="pr-0.5">
+          <Button type="submit" loading={loading} size="lg" className="min-w-[126px]">
             {loading ? 'Analyzing...' : 'Analyze'}
           </Button>
         </div>

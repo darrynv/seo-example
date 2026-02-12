@@ -17,7 +17,7 @@ const Card = forwardRef<HTMLDivElement, CardProps>(
     return (
       <div
         ref={ref}
-        className={`bg-card border border-border rounded-xl shadow-sm ${hover ? 'hover:shadow-md hover:-translate-y-0.5 transition-all duration-200' : ''} ${paddings[padding]} ${className}`}
+        className={`panel-shell transition-all duration-200 ${hover ? 'hover:-translate-y-0.5 hover:shadow-[0_20px_34px_rgba(20,39,49,0.12)]' : ''} ${paddings[padding]} ${className}`}
         {...props}
       >
         {children}

@@ -147,7 +147,7 @@ export default function ScoreCard({ label, score, size = 'md' }: ScoreCardProps)
           )}
         </div>
       </div>
-      <span className="text-sm font-medium text-foreground">{label}</span>
+      <span className="text-xs font-semibold uppercase tracking-[0.08em] text-foreground">{label}</span>
     </div>
   );
 }

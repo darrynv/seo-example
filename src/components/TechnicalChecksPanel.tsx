@@ -16,7 +16,7 @@ function CheckItem({ label, passed, detail, index }: { label: string; passed: bo
         </span>
         <span className="text-sm">{label}</span>
       </div>
-      {detail && <span className="text-xs text-muted">{detail}</span>}
+      {detail && <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-muted">{detail}</span>}
     </div>
   );
 }

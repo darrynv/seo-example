@@ -18,9 +18,9 @@ export default function HeadingTreePanel({ data }: HeadingTreePanelProps) {
     <Card padding="lg">
       <div className="flex items-center justify-between mb-4">
         <h3 className="text-lg font-semibold">Heading Structure</h3>
-        <div className="flex gap-3 text-sm text-muted">
-          <span>Total: {totalCount}</span>
-          <span>H1s: {h1Count}</span>
+        <div className="flex gap-2 text-[11px] font-semibold uppercase tracking-[0.08em] text-muted">
+          <span className="rounded-full border border-border/80 px-2.5 py-1">Total: {totalCount}</span>
+          <span className="rounded-full border border-border/80 px-2.5 py-1">H1s: {h1Count}</span>
         </div>
       </div>
 

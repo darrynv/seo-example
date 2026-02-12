@@ -20,12 +20,12 @@ function getDiffColor(diff: number): string {
 export default function ComparisonBar({ label, yourScore, competitorScore, diff }: ComparisonBarProps) {
   return (
     <div className="flex items-center gap-4 py-3">
-      <div className="w-28 text-sm font-medium text-foreground shrink-0">{label}</div>
+      <div className="w-28 shrink-0 text-xs font-semibold uppercase tracking-[0.08em] text-foreground">{label}</div>
       <div className="flex-1 flex items-center gap-3">
         {/* Your score bar */}
         <div className="flex-1 flex items-center gap-2">
           <span className="text-sm font-bold w-8 text-right">{yourScore}</span>
-          <div className="flex-1 h-3 bg-border rounded-full overflow-hidden">
+          <div className="flex-1 h-3 overflow-hidden rounded-full border border-border/60 bg-border/50">
             <div
               className={`h-full rounded-full transition-all duration-700 ${getScoreColor(yourScore)}`}
               style={{ width: `${yourScore}%` }}
@@ -40,7 +40,7 @@ export default function ComparisonBar({ label, yourScore, competitorScore, diff 
 
         {/* Competitor score bar */}
         <div className="flex-1 flex items-center gap-2">
-          <div className="flex-1 h-3 bg-border rounded-full overflow-hidden flex justify-end">
+          <div className="flex flex-1 justify-end overflow-hidden rounded-full border border-border/60 bg-border/50 h-3">
             <div
               className={`h-full rounded-full transition-all duration-700 ${getScoreColor(competitorScore)}`}
               style={{ width: `${competitorScore}%` }}

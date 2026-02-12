@@ -5,8 +5,9 @@ import { fetchPage } from '@/lib/crawler/fetcher';
 import { runAnalysis } from '@/lib/analyzers';
 import { calculateScores } from '@/lib/scoring/engine';
 import { buildComparison } from '@/lib/scoring/comparator';
-import { findOrCreateSite, createAudit, updateAuditRunning, updateAuditCompleted, updateAuditFailed, insertIssues, createComparison } from '@/lib/db/queries';
+import { findOrCreateSite, createAudit, updateAuditRunning, updateAuditCompleted, updateAuditFailed, insertIssues, createComparison, updateComparisonLlmInsights } from '@/lib/db/queries';
 import { getClientIp } from '@/lib/security/client-ip';
+import { generateComparisonInsights } from '@/lib/llm/insights';
 
 export async function POST(request: NextRequest) {
   const ip = getClientIp(request);
@@ -172,6 +173,16 @@ export async function POST(request: NextRequest) {
 
     // Create comparison record
     const comparisonRecord = createComparison(yourAuditId, competitorAuditId, comparison.overallDiff);
+    const llmInsights = await generateComparisonInsights({
+      yourUrl: normalizedUrl,
+      competitorUrl: normalizedCompetitorUrl,
+      yourScores,
+      competitorScores,
+      comparison,
+    });
+    if (llmInsights) {
+      updateComparisonLlmInsights(comparisonRecord.id, llmInsights);
+    }
 
     return NextResponse.json({
       comparisonId: comparisonRecord.id,
@@ -186,6 +197,7 @@ export async function POST(request: NextRequest) {
         scores: competitorScores,
       },
       comparison,
+      llmInsights,
       redirect: `/compare/${comparisonRecord.id}`,
     });
   } catch (error) {

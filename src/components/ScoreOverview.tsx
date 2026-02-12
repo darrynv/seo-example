@@ -33,7 +33,7 @@ export default function ScoreOverview({ overall, categories }: ScoreOverviewProp
         <div className="flex-1 w-full space-y-3">
           {Object.entries(categories).map(([key, score]) => (
             <div key={key} className="flex items-center gap-3">
-              <span className="text-sm font-medium text-foreground w-24 shrink-0">
+              <span className="w-24 shrink-0 text-xs font-semibold uppercase tracking-[0.08em] text-foreground">
                 {categoryLabels[key] || key}
               </span>
               <div className="flex-1">

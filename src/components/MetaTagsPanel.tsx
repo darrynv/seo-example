@@ -13,7 +13,7 @@ function MetaRow({ label, value, index }: { label: string; value: unknown; index
       className="flex items-start gap-3 py-2 border-b border-border last:border-0 animate-fade-in-up"
       style={{ animationDelay: `${index * 50}ms` }}
     >
-      <span className="text-sm font-medium text-muted w-36 flex-shrink-0">{label}</span>
+      <span className="w-36 flex-shrink-0 text-[11px] font-semibold uppercase tracking-[0.08em] text-muted">{label}</span>
       <span className={`text-sm break-all ${isMissing ? 'text-danger-text italic' : ''}`}>
         {display}
       </span>

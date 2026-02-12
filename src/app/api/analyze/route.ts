@@ -4,8 +4,9 @@ import { checkRateLimit, acquireConcurrency, releaseConcurrency } from '@/lib/se
 import { fetchPage } from '@/lib/crawler/fetcher';
 import { runAnalysis } from '@/lib/analyzers';
 import { calculateScores } from '@/lib/scoring/engine';
-import { findOrCreateSite, createAudit, updateAuditRunning, updateAuditCompleted, updateAuditFailed, insertIssues } from '@/lib/db/queries';
+import { findOrCreateSite, createAudit, updateAuditRunning, updateAuditCompleted, updateAuditFailed, insertIssues, updateAuditLlmInsights } from '@/lib/db/queries';
 import { getClientIp } from '@/lib/security/client-ip';
+import { generateAuditInsights } from '@/lib/llm/insights';
 
 export async function POST(request: NextRequest) {
   const ip = getClientIp(request);
@@ -77,6 +78,17 @@ export async function POST(request: NextRequest) {
       ...analysisResults.link.issues,
       ...analysisResults.technical.issues,
     ];
+    const pageTitle = (analysisResults.meta.data.title as string) || null;
+    const wordCount = (analysisResults.content.data.wordCount as number) || null;
+
+    const llmInsights = await generateAuditInsights({
+      url: normalizedUrl,
+      pageTitle,
+      wordCount,
+      responseTimeMs: fetchResult.responseTimeMs,
+      scoring,
+      issues: allIssues,
+    });
 
     // Persist results
     updateAuditCompleted(auditId, {
@@ -88,17 +100,21 @@ export async function POST(request: NextRequest) {
       link: scoring.categories.link,
       technical: scoring.categories.technical,
     },
-      (analysisResults.meta.data.title as string) || null,
-      (analysisResults.content.data.wordCount as number) || null,
+      pageTitle,
+      wordCount,
       fetchResult.responseTimeMs
     );
 
     insertIssues(auditId, allIssues);
+    if (llmInsights) {
+      updateAuditLlmInsights(auditId, llmInsights);
+    }
 
     return NextResponse.json({
       auditId,
       url: normalizedUrl,
       scores: scoring,
+      llmInsights,
       redirect: `/audit/${auditId}`,
     });
   } catch (error) {

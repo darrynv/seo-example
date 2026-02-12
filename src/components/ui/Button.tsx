@@ -10,18 +10,18 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 const Button = forwardRef<HTMLButtonElement, ButtonProps>(
   ({ variant = 'primary', size = 'md', loading, disabled, children, className = '', ...props }, ref) => {
-    const base = 'inline-flex items-center justify-center rounded-lg font-medium transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/30 active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed';
+    const base = 'inline-flex items-center justify-center rounded-full font-semibold uppercase tracking-[0.08em] transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/30 active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed';
 
     const variants = {
-      primary: 'bg-accent text-white hover:bg-accent-hover focus:ring-accent',
-      secondary: 'bg-card text-foreground border border-border hover:bg-border',
-      ghost: 'text-muted hover:text-foreground hover:bg-border',
+      primary: 'bg-accent text-white border border-accent/70 shadow-[var(--shadow-pill)] hover:bg-accent-hover hover:-translate-y-0.5 focus:ring-accent',
+      secondary: 'bg-card text-foreground border border-border/80 shadow-[var(--shadow-inset)] hover:bg-card/70',
+      ghost: 'text-muted border border-transparent hover:text-foreground hover:bg-card/70',
     };
 
     const sizes = {
-      sm: 'px-3 py-1.5 text-sm',
-      md: 'px-4 py-2 text-sm',
-      lg: 'px-6 py-3 text-base',
+      sm: 'px-3 py-1.5 text-[11px]',
+      md: 'px-4 py-2 text-xs',
+      lg: 'px-6 py-3 text-sm',
     };
 
     return (

@@ -1,5 +1,18 @@
 import Database from 'better-sqlite3';
 
+function ensureColumn(
+  db: Database.Database,
+  tableName: 'audits' | 'comparisons',
+  columnName: 'llm_insights',
+  columnDefinition: string
+): void {
+  const columns = db.prepare(`PRAGMA table_info(${tableName})`).all() as Array<{ name: string }>;
+  const hasColumn = columns.some(column => column.name === columnName);
+  if (!hasColumn) {
+    db.exec(`ALTER TABLE ${tableName} ADD COLUMN ${columnName} ${columnDefinition}`);
+  }
+}
+
 export function initializeDatabase(db: Database.Database): void {
   db.exec(`
     CREATE TABLE IF NOT EXISTS sites (
@@ -25,6 +38,7 @@ export function initializeDatabase(db: Database.Database): void {
       word_count INTEGER,
       response_time_ms INTEGER,
       error_message TEXT,
+      llm_insights TEXT,
       created_at TEXT NOT NULL DEFAULT (datetime('now')),
       completed_at TEXT,
       FOREIGN KEY (site_id) REFERENCES sites(id)
@@ -47,6 +61,7 @@ export function initializeDatabase(db: Database.Database): void {
       your_audit_id INTEGER NOT NULL,
       competitor_audit_id INTEGER NOT NULL,
       overall_diff REAL,
+      llm_insights TEXT,
       created_at TEXT NOT NULL DEFAULT (datetime('now')),
       FOREIGN KEY (your_audit_id) REFERENCES audits(id),
       FOREIGN KEY (competitor_audit_id) REFERENCES audits(id)
@@ -57,4 +72,8 @@ export function initializeDatabase(db: Database.Database): void {
     CREATE INDEX IF NOT EXISTS idx_issues_audit_id ON issues(audit_id);
     CREATE INDEX IF NOT EXISTS idx_comparisons_created_at ON comparisons(created_at);
   `);
+
+  // Backfill schema changes for existing DB files.
+  ensureColumn(db, 'audits', 'llm_insights', 'TEXT');
+  ensureColumn(db, 'comparisons', 'llm_insights', 'TEXT');
 }

@@ -20,13 +20,13 @@ export default function ContentStatsPanel({ data }: ContentStatsPanelProps) {
       <h3 className="text-lg font-semibold mb-4">Content Analysis</h3>
 
       <div className="grid grid-cols-2 gap-4 mb-6">
-        <div className="p-3 rounded-lg bg-background animate-fade-in-up">
-          <p className="text-2xl font-bold">{wordCount.toLocaleString()}</p>
-          <p className="text-xs text-muted">Words</p>
+        <div className="animate-fade-in-up rounded-xl border border-border/70 bg-card/70 p-3">
+          <p className="text-2xl font-semibold">{wordCount.toLocaleString()}</p>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-muted">Words</p>
         </div>
-        <div className="p-3 rounded-lg bg-background animate-fade-in-up" style={{ animationDelay: '50ms' }}>
-          <p className="text-2xl font-bold">{paragraphCount}</p>
-          <p className="text-xs text-muted">Paragraphs</p>
+        <div className="animate-fade-in-up rounded-xl border border-border/70 bg-card/70 p-3" style={{ animationDelay: '50ms' }}>
+          <p className="text-2xl font-semibold">{paragraphCount}</p>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-muted">Paragraphs</p>
         </div>
       </div>
 

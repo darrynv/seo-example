@@ -31,7 +31,7 @@ export default function WinLossCard({ type, category, message }: WinLossCardProp
     },
     tie: {
       border: 'border-border',
-      bg: 'bg-card',
+      bg: 'bg-card/75',
       icon: '=',
       iconColor: 'text-muted',
     },
@@ -40,12 +40,12 @@ export default function WinLossCard({ type, category, message }: WinLossCardProp
   const s = styles[type];
 
   return (
-    <div className={`flex items-start gap-3 p-3 rounded-lg border ${s.border} ${s.bg}`}>
+    <div className={`flex items-start gap-3 rounded-xl border p-3 ${s.border} ${s.bg}`}>
       <span className={`text-lg font-bold ${s.iconColor} shrink-0 w-6 text-center`}>
         {s.icon}
       </span>
       <div className="min-w-0">
-        <span className="text-xs font-medium text-muted uppercase tracking-wide">
+        <span className="text-[11px] font-semibold text-muted uppercase tracking-[0.08em]">
           {CATEGORY_LABELS[category]}
         </span>
         <p className="text-sm text-foreground">{message}</p>

@@ -17,7 +17,7 @@ export async function fetchPage(url: string): Promise<FetchResult> {
       const response = await fetch(currentUrl, {
         signal: controller.signal,
         headers: {
-          'User-Agent': 'CharlieBot/1.0 (SEO Analyzer)',
+          'User-Agent': 'IndexPilotBot/1.0 (SEO Intelligence)',
           'Accept': 'text/html,application/xhtml+xml',
         },
         redirect: 'manual',
